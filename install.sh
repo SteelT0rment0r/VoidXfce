@@ -18,9 +18,10 @@ GTK3_DIR="$HOME/.config/gtk-3.0"
 GTK4_DIR="$HOME/.config/gtk-4.0"
 WALLPAPER_DIR="$HOME/Pictures/wallpapers"
 FISH_DIR="$HOME/.config/fish"
+THEMES_DIR="$HOME/.themes"
 
 echo "==> Creating target directories"
-mkdir -p "$CONF_DIR" "$GTK3_DIR" "$GTK4_DIR" "$WALLPAPER_DIR" "$FISH_DIR/conf.d"
+mkdir -p "$CONF_DIR" "$GTK3_DIR" "$GTK4_DIR" "$WALLPAPER_DIR" "$FISH_DIR/conf.d" "$THEMES_DIR"
 
 echo "==> Copying xfconf settings"
 cp "$REPO_DIR/xfce/xfconf/xfce-perchannel-xml"/*.xml "$CONF_DIR/"
@@ -33,9 +34,20 @@ cp "$REPO_DIR/gtk/gtkrc-2.0" "$HOME/.gtkrc-2.0"
 echo "==> Copying wallpaper"
 cp "$REPO_DIR/wallpapers/train.jpg" "$WALLPAPER_DIR/train.jpg"
 
+echo "==> Copying XFCE window manager theme (PitchBlack)"
+cp -r "$REPO_DIR/themes/PitchBlack" "$THEMES_DIR/PitchBlack"
+
 echo "==> Copying fish config"
 cp "$REPO_DIR/fish/config.fish" "$FISH_DIR/config.fish"
 cp "$REPO_DIR/fish/conf.d"/*.fish "$FISH_DIR/conf.d/" 2>/dev/null || true
+
+echo "==> Copying CLI / TUI app configs"
+for app in btop cava fastfetch htop nvim ghostty foot kitty; do
+  if [ -d "$REPO_DIR/cli/$app" ]; then
+    mkdir -p "$HOME/.config/$app"
+    cp -r "$REPO_DIR/cli/$app"/. "$HOME/.config/$app/" 2>/dev/null || true
+  fi
+done
 
 echo "==> Applying live xfconf values (no-op if XFCE is not running)"
 if command -v xfconf-query >/dev/null 2>&1; then

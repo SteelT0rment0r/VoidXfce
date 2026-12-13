@@ -1,0 +1,3 @@
+# Use terminal colors so btop follows the DMS/Matugen Ghostty palette
+color_theme = "TTY"
+theme_background = False

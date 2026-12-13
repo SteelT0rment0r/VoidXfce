@@ -5,7 +5,8 @@ Keyboard-centric XFCE desktop configuration, originally built on NixOS and now p
 ## What this gives you
 
 - **XFCE on X11** with `xfwm4` as the window manager.
-- **Dark theme:** `adw-gtk3` (GTK) / `adw-gtk3-dark` (XFCE `xsettings`), Papirus-Dark icons, Bibata-Modern-Classic cursors.
+- **Dark theme:** `adw-gtk3` (GTK) / `adw-gtk3-dark` (XFCE `xsettings`), Papirus-Dark icons, Adwaita cursors.
+- **Window manager theme:** `PitchBlack` (custom, shipped in `themes/PitchBlack/` — copy to `~/.themes/`).
 - **Font:** Maple Mono NF (terminal, panel clock, window titles).
 - **Wallpaper:** `wallpapers/train.jpg`.
 - **Keyboard-driven workflow** (no point-and-click):
@@ -39,9 +40,20 @@ xfce-desktop-repo/
 │   └── gtkrc-2.0
 ├── wallpapers/
 │   └── train.jpg
+├── themes/                 # XFCE window manager themes
+│   └── PitchBlack/         # custom dark WM theme (copy to ~/.themes/)
 ├── fish/                   # fish shell config (your login shell)
 │   ├── config.fish
 │   └── conf.d/
+├── cli/                    # CLI / TUI app configs (btop, cava, fastfetch, htop, nvim, ghostty, foot, kitty)
+│   ├── btop/
+│   ├── cava/
+│   ├── fastfetch/
+│   ├── htop/
+│   ├── nvim/
+│   ├── ghostty/
+│   ├── foot/
+│   └── kitty/
 └── fonts/                  # (empty) Maple Mono NF is not shipped here — see DEPENDENCIES.md
 ```
 

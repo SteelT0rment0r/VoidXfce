@@ -1,0 +1,52 @@
+-- Minimal Neovim config (DMS/Matugen themed)
+vim.o.termguicolors = true
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.signcolumn = "yes"
+vim.o.cursorline = true
+vim.o.expandtab = true
+vim.o.shiftwidth = 2
+vim.o.tabstop = 2
+vim.o.smartindent = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.clipboard = "unnamedplus"
+vim.o.splitbelow = true
+vim.o.splitright = true
+
+-- Load DMS/Matugen colors (reads ~/.cache/dms/dms-colors.json)
+pcall(vim.cmd.colorscheme, "dms")
+
+-- Live-reload DMS colors when matugen updates the cache
+local dms_colors = vim.fn.expand("~/.cache/dms/dms-colors.json")
+local uv = vim.uv or vim.loop
+if uv and vim.fn.filereadable(dms_colors) == 1 then
+  local timer = uv.new_timer()
+  local function schedule_reload()
+    if timer then
+      timer:stop()
+      timer:start(150, 0, vim.schedule_wrap(function()
+        pcall(vim.cmd.colorscheme, "dms")
+      end))
+    end
+  end
+
+  local ok, handle = pcall(uv.new_fs_event)
+  if ok and handle then
+    local watch_dir = vim.fn.fnamemodify(dms_colors, ":h")
+    uv.fs_event_start(handle, watch_dir, {}, function(err, fname)
+      if err then return end
+      if not fname or fname == "dms-colors.json" then
+        schedule_reload()
+      end
+    end)
+    vim.api.nvim_create_autocmd("VimLeavePre", {
+      callback = function()
+        pcall(function() handle:stop() end)
+        pcall(function() timer:stop() end)
+        pcall(function() timer:close() end)
+        pcall(function() handle:close() end)
+      end,
+    })
+  end
+end

@@ -57,14 +57,35 @@ Set it as your login shell:
 chsh -s /usr/bin/fish   # or: sudo usermod -s /usr/bin/fish $USER
 ```
 
-## 5. Theme / icons / cursors / font (the look)
+## 5. CLI / TUI utilities (your desktop apps)
+
+All of these are in the official Void repos:
+
+```sh
+sudo xbps-install -S \
+  btop       # system monitor (config in ~/.config/btop)
+  cava       # audio visualizer (config in ~/.config/cava)
+  fastfetch  # system info (config in ~/.config/fastfetch) \
+  eza        # modern ls replacement (fish `ls`/`ll` aliases use it) \
+  neovim     # $EDITOR / $VISUAL (config in ~/.config/nvim) \
+  htop       # system monitor (config in ~/.config/htop) \
+  ghostty    # GPU-accelerated terminal (config in ~/.config/ghostty) \
+  foot       # Wayland-native terminal (config in ~/.config/foot) \
+  kitty      # GPU-accelerated terminal (config in ~/.config/kitty) \
+  librewolf  # privacy-focused browser (config in ~/.config/librewolf)
+```
+
+## 6. Theme / icons / cursors / font (the look)
 
 | Item | Void package | Notes |
 |------|-------------|-------|
 | GTK theme | `adw-gtk3` | **VUR / community** — not in main repo. See below. |
+| XFCE WM theme | `PitchBlack` | **Custom theme** — shipped in this repo under `themes/PitchBlack/`. Copy to `~/.themes/`. |
 | Icon theme | `papirus-icon-theme` | main repo |
-| Cursor theme | `bibata-cursor-theme` | **VUR / source** — may need VUR |
+| Cursor theme | `Adwaita` | `adwaita-icon-theme` (main repo) — confirmed correct, no change needed. |
 | Font | `maple-mono-nf` / `maplemono-nf-font` | **VUR / source** — may need VUR |
+
+Cursor theme `Adwaita` is what `xsettings.xml` records and is correct as-is.
 
 If a package is missing from main repos, add the Void User Repository:
 
@@ -76,13 +97,12 @@ sudo xbps-install -S
 Then install the missing pieces:
 
 ```sh
-sudo xbps-install -S adw-gtk3 bibata-cursor-theme maple-mono-nf-font
+sudo xbps-install -S adw-gtk3 maple-mono-nf-font
 ```
 
 If still unavailable, build from source:
 - adw-gtk3: https://github.com/lassekongo83/adw-gtk3 → `~/.themes`
-- Bibata cursors: https://github.com/ful1e5/Bibata_Cursor → `~/.icons`
-- Maple Mono NF: https://github.com/madmaliks/mononoki ... actually Maple Mono: https://github.com/subframe7536/Maple-font → `~/.local/share/fonts`
+- Maple Mono NF: https://github.com/subframe7536/Maple-font → `~/.local/share/fonts`
 
 After installing fonts, run:
 
@@ -90,25 +110,19 @@ After installing fonts, run:
 fc-cache -fv
 ```
 
-## 6. Optional but used by this config
-
-```sh
-sudo xbps-install -S eza        # fish `ls`/`ll` aliases use eza
-sudo xbps-install -S nvim       # $EDITOR / $VISUAL in config.fish
-sudo xbps-install -S librewolf  # browser (Super + b on NixOS; rebind as you like)
-```
-
-## Full one-liner (main repo only)
+## 7. Full one-liner (main repo only)
 
 ```sh
 sudo xbps-install -S xorg xfce4 xfce4-notifyd xfce4-power-manager \
   xfce4-screensaver xfce4-taskmanager xfce4-whiskermenu-plugin \
   xfce4-clipman-plugin xfce4-pulseaudio-plugin xfce4-screenshooter \
-  thunar-volman lightdm lightdm-gtk3-greeter elogind fish eza nvim \
-  papirus-icon-theme
+  thunar-volman lightdm lightdm-gtk3-greeter elogind fish eza neovim htop \
+  btop cava fastfetch ghostty foot kitty librewolf \
+  papirus-icon-theme adwaita-icon-theme
 ```
 
-Then handle theme/font/cursor via VUR or source (step 5).
+Then handle GTK theme/font via VUR or source (step 6), and copy the PitchBlack
+WM theme via `./install.sh`.
 
 ## Apply the config
 
