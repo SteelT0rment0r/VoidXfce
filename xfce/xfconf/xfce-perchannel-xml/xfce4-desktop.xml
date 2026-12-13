@@ -1,0 +1,52 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="single-workspace-mode" type="bool" value="true"/>
+    <property name="screen0" type="empty">
+      <property name="monitor0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="empty"/>
+          <property name="image-style" type="empty"/>
+          <property name="color-style" type="empty"/>
+          <property name="rgba1" type="empty"/>
+        </property>
+      </property>
+      <property name="monitoreDP-1" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/home/behzat/Pictures/wallpapers/656817.jpg"/>
+          <property name="image-style" type="empty"/>
+          <property name="color-style" type="empty"/>
+          <property name="rgba1" type="empty"/>
+        </property>
+      </property>
+      <property name="monitorHDMI-A-1" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="empty"/>
+          <property name="image-style" type="empty"/>
+        </property>
+      </property>
+      <property name="monitorDP-1" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="empty"/>
+          <property name="image-style" type="empty"/>
+        </property>
+      </property>
+    </property>
+    <property name="single-workspace-number" type="int" value="0"/>
+  </property>
+  <property name="desktop-icons" type="empty">
+    <property name="style" type="empty"/>
+    <property name="file-icons" type="empty">
+      <property name="show-home" type="empty"/>
+      <property name="show-filesystem" type="empty"/>
+      <property name="show-trash" type="empty"/>
+      <property name="show-removable" type="empty"/>
+    </property>
+  </property>
+  <property name="last-settings-migration-version" type="uint" value="1"/>
+  <property name="last" type="empty">
+    <property name="window-width" type="int" value="876"/>
+    <property name="window-height" type="int" value="571"/>
+  </property>
+</channel>
