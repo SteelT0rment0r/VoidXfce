@@ -38,8 +38,7 @@ xfce-desktop-repo/
 │   ├── gtk-3.0/settings.ini
 │   ├── gtk-4.0/settings.ini
 │   └── gtkrc-2.0
-├── wallpapers/
-│   └── train.jpg
+├── wallpapers/               # your wallpaper collection (27 images, train.jpg is active)
 ├── themes/                 # XFCE window manager themes
 │   └── PitchBlack/         # custom dark WM theme (copy to ~/.themes/)
 ├── fish/                   # fish shell config (your login shell)

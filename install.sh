@@ -31,8 +31,8 @@ cp "$REPO_DIR/gtk/gtk-3.0/settings.ini" "$GTK3_DIR/settings.ini"
 cp "$REPO_DIR/gtk/gtk-4.0/settings.ini" "$GTK4_DIR/settings.ini"
 cp "$REPO_DIR/gtk/gtkrc-2.0" "$HOME/.gtkrc-2.0"
 
-echo "==> Copying wallpaper"
-cp "$REPO_DIR/wallpapers/train.jpg" "$WALLPAPER_DIR/train.jpg"
+echo "==> Copying wallpapers"
+cp "$REPO_DIR/wallpapers"/* "$WALLPAPER_DIR/"
 
 echo "==> Copying XFCE window manager theme (PitchBlack)"
 cp -r "$REPO_DIR/themes/PitchBlack" "$THEMES_DIR/PitchBlack"
